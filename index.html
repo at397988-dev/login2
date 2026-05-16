@@ -401,7 +401,6 @@ button{
 <script>
 
 /* TOAST */
-
 function toast(msg){
 
   const t =
@@ -420,7 +419,6 @@ function toast(msg){
 }
 
 /* PASSWORD TOGGLE */
-
 document
 .getElementById("togglePw")
 .onclick = () => {
@@ -436,7 +434,6 @@ document
 };
 
 /* RIPPLE EFFECT */
-
 function ripple(e){
 
   const btn = e.currentTarget;
@@ -474,7 +471,6 @@ function ripple(e){
 }
 
 /* LOGIN */
-
 function login(e){
 
   ripple(e);
@@ -492,7 +488,6 @@ function login(e){
   .trim();
 
   /* EMPTY CHECK */
-
   if(!u || !p){
 
     toast(
@@ -502,12 +497,20 @@ function login(e){
     return;
   }
 
+  /* SUCCESS MESSAGE */
   toast("✅ Welcome " + u);
+
+  /* OPEN API PAGE AFTER 2 SECONDS */
+  setTimeout(() => {
+
+    window.location.href =
+    "https://at397988-dev.github.io/timecheck/";
+
+  }, 2000);
 
 }
 
 /* ENTER KEY LOGIN */
-
 document.addEventListener(
   "keydown",
   (e)=>{
